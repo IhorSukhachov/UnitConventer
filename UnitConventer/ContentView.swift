@@ -10,14 +10,14 @@ import SwiftUI
 struct ContentView: View {
     @State private var temperature: Double = 0.0
     @State private var inputUnit: String = "Celsium"
-    @State private var outPutUnit: String = "Kelvin"
+    @State private var outPutUnit: String = "Celsium"
     
     let temperatureUnits = ["Celsium", "Kelvin", "Fahrengeit"]
     var inputTemperatere: Double {
-        if outPutUnit == "Celsium" {
+        if inputUnit == "Celsium" {
             return temperature
         }
-        else if outPutUnit == "Kelvin" {
+        else if inputUnit == "Kelvin" {
             return temperature + 273.15
         }
         else {
@@ -48,16 +48,19 @@ struct ContentView: View {
                             
                         }
                         
-                    }
+                    }.pickerStyle(.segmented)
                 }
                 Section("Convert to") {
-                    Picker("Convert to", selection: $inputUnit){
+                    Picker("Convert to", selection: $outPutUnit){
                         ForEach(temperatureUnits, id: \.self) {
                             Text("\($0)")
                             
                         }
                         
-                    }
+                    }.pickerStyle(.segmented)
+                }
+                Section("Output") {
+                    Text("\(outputTemperatere, specifier: "%.2f") \(outPutUnit)")
                 }
                 
             }.navigationTitle("Temperature Conventer")
