@@ -8,16 +8,20 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var temperature: Double = 0.0
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack{
+            Form {
+                Section("Enter the temperature:") {
+                    TextField("Temperature", value: $temperature, format:.number).keyboardType(.decimalPad)
+                }
+            }.navigationTitle("Temperature Conventer")
         }
-        .padding()
     }
 }
+
+
+
 
 #Preview {
     ContentView()
