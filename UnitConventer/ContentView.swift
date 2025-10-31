@@ -13,6 +13,28 @@ struct ContentView: View {
     @State private var outPutUnit: String = "Kelvin"
     
     let temperatureUnits = ["Celsium", "Kelvin", "Fahrengeit"]
+    var inputTemperatere: Double {
+        if outPutUnit == "Celsium" {
+            return temperature
+        }
+        else if outPutUnit == "Kelvin" {
+            return temperature + 273.15
+        }
+        else {
+            return (temperature * 9/5) + 32
+        }
+    }
+    var outputTemperatere: Double {
+        if outPutUnit == "Celsium" {
+            return inputTemperatere
+        }
+        else if outPutUnit == "Kelvin" {
+            return inputTemperatere - 273.15
+        }
+        else {
+            return (inputTemperatere - 32) * 5/9
+        }
+          }
     var body: some View {
         NavigationStack{
             Form {
